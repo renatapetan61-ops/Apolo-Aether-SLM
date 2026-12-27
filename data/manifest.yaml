@@ -1,0 +1,3 @@
+# Add a dataset only after manually verifying its license and terms.
+# Unknown, missing, or incompatible licenses must remain excluded.
+datasets: []
