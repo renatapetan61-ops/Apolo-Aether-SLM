@@ -9,6 +9,7 @@ Discovery and verification: Hugging Face Hub metadata and dataset cards, Firecra
 |---|---|---|---|
 | [SemFence PT-BR Sentences](https://huggingface.co/datasets/semfence/ptbr-sentences) | Small Brazilian Portuguese seed / speech text | CC BY 4.0 compilation; row-level sources include CC0-1.0 and CC BY 4.0 | Candidate; filter by `source_license`, preserve `source_url` and attribution |
 | [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) | English text pretraining | ODC-By 1.0; Common Crawl Terms also apply | Hold; underlying web-page rights need review; 5.84 TB is far too large for initial download |
+| [PG-19](https://huggingface.co/datasets/deepmind/pg19) | English long-context text | Apache 2.0 declared for dataset | Hold; audit public-domain status per Gutenberg title; 11.5 GB; dated style and historical bias make it unsuitable as the only dialogue corpus |
 | [Instructional CodeSearchNet Python](https://huggingface.co/datasets/Nan-Do/instructional_code-search-net-python) | Python instruction/code pairs | Apache 2.0 declared on derivative | Hold; underlying CodeSearchNet source code has varied GitHub licenses and the derivative does not expose per-record license data |
 | [MBPP](https://huggingface.co/datasets/google-research-datasets/mbpp) | Python evaluation | CC BY 4.0 declared | Evaluation only; benchmark should not be mixed into training |
 | [IFM Code-Reasoning](https://huggingface.co/datasets/IFM/Code-Reasoning) | Code reasoning | Apache 2.0 declared | Hold; approximately 3.28 TB, select a subset only after review |
