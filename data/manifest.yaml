@@ -141,3 +141,18 @@ sources:
       - Dataset card states source texts have multiple licenses; CC-BY-4.0 applies to Carolina headers.
       - Do not treat the entire text corpus as CC-BY-4.0.
       - Dataset Viewer reports a legacy loading-script incompatibility; ingestion needs a compatible, reviewed loader.
+
+  - id: deepmind/pg19
+    url: https://huggingface.co/datasets/deepmind/pg19
+    modality: [text]
+    languages: [en]
+    declared_license: Apache-2.0
+    observed_rows: 28752
+    observed_size: about 11.5 GB
+    observed_revision: 4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b
+    purpose: long_context_benchmark_candidate
+    status: hold_book_level_rights_and_usefulness_review
+    conditions:
+      - Dataset contains books sourced from Project Gutenberg; verify public-domain status per title and jurisdiction before training.
+      - Dataset card warns that dated language and historical biases make it unsuitable as the sole source for a general-purpose dialogue model.
+      - Consider only a small, title-audited subset; otherwise keep it as a long-context benchmark.
