@@ -1,0 +1,14 @@
+seed: 1337
+model:
+  vocab_size: 259
+  sequence_length: 512
+  d_model: 512
+  num_heads: 8
+  num_layers: 8
+  d_ff: 2048
+training:
+  batch_size: 16
+  steps: 10000
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  output_dir: runs/starter
