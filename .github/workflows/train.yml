@@ -1,0 +1,44 @@
+name: Manual GPU training
+
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Configuration file
+        required: true
+        default: configs/smoke.yaml
+        type: choice
+        options:
+          - configs/smoke.yaml
+          - configs/starter.yaml
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    # Requires a registered, trusted self-hosted Linux x64 runner with the "gpu" label.
+    # GitHub-hosted runners are not assumed to include a GPU.
+    runs-on: [self-hosted, linux, x64, gpu]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: Show TensorFlow devices
+        run: |
+          python -c "import tensorflow as tf; print(tf.__version__); print(tf.config.list_physical_devices())"
+      - name: Run configured training
+        run: python -m apolo_aether.train --config "${{ inputs.config }}"
+      - name: Upload run artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: apolo-aether-training-${{ github.run_id }}
+          path: runs/
+          if-no-files-found: error
+          retention-days: 14
