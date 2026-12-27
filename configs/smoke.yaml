@@ -1,0 +1,14 @@
+seed: 1337
+model:
+  vocab_size: 259
+  sequence_length: 64
+  d_model: 64
+  num_heads: 4
+  num_layers: 2
+  d_ff: 128
+training:
+  batch_size: 8
+  steps: 5
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  output_dir: runs/smoke
