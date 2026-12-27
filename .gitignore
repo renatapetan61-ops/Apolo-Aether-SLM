@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+*.weights.h5
+*.keras
+checkpoints/
+runs/
+data/raw/
+data/processed/
+data/cache/
+.DS_Store
