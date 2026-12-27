@@ -1,3 +1,104 @@
-# Add a dataset only after manually verifying its license and terms.
-# Unknown, missing, or incompatible licenses must remain excluded.
-datasets: []
+version: 1
+project: apolo-aether-slm
+policy:
+  default: exclude
+  require_explicit_license: true
+  require_source_provenance: true
+  require_content_rights_review: true
+  require_attribution_capture: true
+  allow_gated_datasets: false
+  allow_unknown_licenses: false
+  note: >
+    A dataset-card license is not assumed to relicense third-party source content.
+    Mixed-source corpora stay on hold until source-level rights are checked.
+sources:
+  - id: semfence/ptbr-sentences
+    url: https://huggingface.co/datasets/semfence/ptbr-sentences
+    modality: [text]
+    languages: [pt-BR]
+    declared_license: CC-BY-4.0
+    observed_rows: 10675
+    observed_size: 2.92 MB
+    observed_revision: main
+    purpose: ptbr_seed_and_speech_text
+    status: candidate_source_level_filter_required
+    conditions:
+      - Preserve dataset attribution: SemFence PT-BR Sentences by SemFence (Gustavo Toledo).
+      - Inspect source_license and source_url for every row.
+      - Retain CC0-1.0 and CC-BY-4.0 rows only; preserve row-level provenance.
+      - Keep this small corpus as a seed/auxiliary set, not as the main pretraining corpus.
+  - id: HuggingFaceFW/fineweb-edu
+    url: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
+    modality: [text]
+    languages: [en]
+    declared_license: ODC-By-1.0
+    observed_rows: 3496736741
+    observed_size: 5.84 TB
+    observed_revision: 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9
+    purpose: english_pretraining_candidate
+    status: hold_content_rights_and_terms_review
+    conditions:
+      - Dataset card states ODC-By v1.0 and requires compliance with Common Crawl terms.
+      - Dataset database license alone does not establish rights to every underlying web page.
+      - Do not download or train until source-content rights and terms are assessed.
+      - Never mirror the full multi-terabyte corpus into GitHub Actions.
+  - id: m-a-p/CodeFeedback-Filtered-Instruction
+    url: https://huggingface.co/datasets/m-a-p/CodeFeedback-Filtered-Instruction
+    modality: [text, code]
+    languages: [en, multilingual-code]
+    declared_license: Apache-2.0
+    observed_rows: 157000
+    observed_size: about 545 MB
+    observed_revision: a08c213a9748c66c15d0225814be80a2e77adf4a
+    purpose: code_instruction_finetuning_candidate
+    status: candidate_source_and_content_audit_required
+    conditions:
+      - Verify license coverage for all included code and instruction records.
+      - Inspect lang, resource, query and answer fields; remove secrets and personal data.
+      - Deduplicate and run code safety/quality filters before any training.
+  - id: IFM/Code-Reasoning
+    url: https://huggingface.co/datasets/IFM/Code-Reasoning
+    modality: [text, code]
+    languages: [en]
+    declared_license: Apache-2.0
+    observed_size: about 3.28 TB
+    observed_revision: e971bd7801485b24bb217dcde9d46f4bad42ea00
+    purpose: code_reasoning_candidate
+    status: hold_resource_and_subset_review
+    conditions:
+      - Repository is multi-terabyte; do not download the full dataset.
+      - Select only a documented subset after source-level review and benchmark decontamination.
+  - id: google-research-datasets/mbpp
+    url: https://huggingface.co/datasets/google-research-datasets/mbpp
+    modality: [text, code]
+    languages: [en]
+    declared_license: CC-BY-4.0
+    purpose: evaluation_only
+    status: evaluation_candidate
+    conditions:
+      - Keep out of training to reduce benchmark contamination.
+      - Preserve attribution and citation.
+  - id: CohereLabs/xP3x
+    url: https://huggingface.co/datasets/CohereLabs/xP3x
+    modality: [text]
+    languages: [multilingual, pt]
+    declared_license: Apache-2.0
+    observed_size: about 922 GB
+    purpose: multilingual_instruction_candidate
+    status: hold_upstream_dataset_license_and_size_review
+    conditions:
+      - Dataset card explicitly warns that individual source datasets may have different licenses.
+      - Filter by source dataset and verify each upstream license before reuse.
+      - Use only a small Portuguese subset if source licenses permit.
+  - id: carolina-c4ai/corpus-carolina
+    url: https://huggingface.co/datasets/carolina-c4ai/corpus-carolina
+    modality: [text]
+    languages: [pt-BR]
+    observed_rows: 2108999
+    observed_size: about 15 GB
+    purpose: ptbr_pretraining_candidate
+    status: excluded_pending_source_level_rights
+    conditions:
+      - Dataset card states source texts have multiple licenses; CC-BY-4.0 applies to Carolina headers.
+      - Do not treat the entire text corpus as CC-BY-4.0.
+      - Dataset Viewer reports a legacy loading-script incompatibility; ingestion needs a compatible, reviewed loader.
