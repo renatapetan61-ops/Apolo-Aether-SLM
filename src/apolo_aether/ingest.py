@@ -29,6 +29,19 @@ def validate_manifest(path):
         raise ValueError("OpenAI-generated outputs must remain excluded.")
     return manifest
 
+def row_rejection_reason(row):
+    text = str(row.get("text") or "").strip()
+    license_id = normalize_license(row.get("source_license"))
+    origin = str(row.get("origin") or "").strip()
+    source_url = str(row.get("source_url") or "").strip()
+    if not text:
+        return "empty_text"
+    if license_id not in ALLOWED_LICENSES:
+        return "unapproved_or_missing_license"
+    if not source_url and origin != "template":
+        return "missing_source_url"
+    return None
+
 def ingest_ptbr(output_dir, max_records=None):
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
@@ -38,19 +51,14 @@ def ingest_ptbr(output_dir, max_records=None):
     dataset = load_dataset(DATASET_ID, split="train", revision=DATASET_REVISION, streaming=True)
     with jsonl_path.open("w", encoding="utf-8") as handle:
         for row in dataset:
+            reason = row_rejection_reason(row)
+            if reason:
+                rejected[reason] += 1
+                continue
             text = str(row.get("text") or "").strip()
             license_id = normalize_license(row.get("source_license"))
             origin = str(row.get("origin") or "").strip()
             source_url = str(row.get("source_url") or "").strip()
-            if not text:
-                rejected["empty_text"] += 1
-                continue
-            if license_id not in ALLOWED_LICENSES:
-                rejected["unapproved_or_missing_license"] += 1
-                continue
-            if not source_url and origin != "template":
-                rejected["missing_source_url"] += 1
-                continue
             record = {
                 "text": text, "language": "pt-BR",
                 "dataset_id": DATASET_ID, "dataset_url": DATASET_URL,
