@@ -21,7 +21,7 @@ sources:
     declared_license: CC-BY-4.0
     observed_rows: 10675
     observed_size: 2.92 MB
-    observed_revision: main
+    observed_revision: 2cd0650752f35687d780ac08b0279a8c364e1a87
     purpose: ptbr_seed_and_speech_text
     status: approved_for_training_with_row_filter
     conditions:
