@@ -21,3 +21,13 @@ def test_byte_tokenizer_shapes_and_range():
     assert x.dtype.name == "int32"
     assert y.shape == x.shape
     assert int(x.min()) >= 3 and int(x.max()) <= 258
+
+from apolo_aether.ingest import row_rejection_reason
+
+def test_row_filter_requires_allowed_license_and_provenance():
+    good = {"text": "Olá.", "source_license": "CC0-1.0", "origin": "common_voice", "source_url": "https://example.org/source"}
+    assert row_rejection_reason(good) is None
+    assert row_rejection_reason({**good, "source_license": "unknown"}) == "unapproved_or_missing_license"
+    assert row_rejection_reason({**good, "source_url": ""}) == "missing_source_url"
+    template = {"text": "São três horas.", "source_license": "CC-BY-4.0", "origin": "template", "source_url": ""}
+    assert row_rejection_reason(template) is None
