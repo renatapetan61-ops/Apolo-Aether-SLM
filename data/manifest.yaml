@@ -23,12 +23,12 @@ sources:
     observed_size: 2.92 MB
     observed_revision: main
     purpose: ptbr_seed_and_speech_text
-    status: candidate_source_level_filter_required
+    status: approved_for_training_with_row_filter
     conditions:
       - Preserve dataset attribution: SemFence PT-BR Sentences by SemFence (Gustavo Toledo).
       - Inspect source_license and source_url for every row.
       - Retain CC0-1.0 and CC-BY-4.0 rows only; preserve row-level provenance.
-      - Keep this small corpus as a seed/auxiliary set, not as the main pretraining corpus.
+      - Importer pins revision 2cd0650752f35687d780ac08b0279a8c364e1a87 and retains only CC0-1.0 or CC-BY-4.0 rows.\n      - Preserve each row's source URL/origin, dataset attribution, and SHA-256 of text.\n      - Keep this small corpus as a seed/auxiliary set, not as the main pretraining corpus.
   - id: HuggingFaceFW/fineweb-edu
     url: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
     modality: [text]
@@ -156,3 +156,35 @@ sources:
       - Dataset contains books sourced from Project Gutenberg; verify public-domain status per title and jurisdiction before training.
       - Dataset card warns that dated language and historical biases make it unsuitable as the sole source for a general-purpose dialogue model.
       - Consider only a small, title-audited subset; otherwise keep it as a long-context benchmark.
+
+  - id: Amit-Vikramaditya/pretrain-gutenberg
+    url: https://huggingface.co/datasets/Amit-Vikramaditya/pretrain-gutenberg
+    modality: [text]
+    languages: [en]
+    declared_license: public-domain
+    observed_rows: about 57113
+    observed_size: about 7.63 GB
+    upstream_source: common-pile/project_gutenberg_filtered
+    upstream_revision: 3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7
+    purpose: english_pretraining_candidate
+    status: hold_title_level_rights_and_scope_review
+    conditions:
+      - Each record exposes metadata.language, metadata.license, metadata.title, metadata.url, and metadata.provenance.
+      - The source warns that license metadata can occasionally be wrong; audit title and jurisdiction before approval.
+      - Preserve book title, Gutenberg URL, source provenance, and per-record hashes.
+      - Do not use as the only English corpus; historical text has limited modern conversational coverage.
+
+  - id: bigcode/the-stack-v2
+    url: https://huggingface.co/datasets/bigcode/the-stack-v2
+    modality: [code]
+    languages: [multilingual-code]
+    declared_license: null
+    observed_size: about 67.5 TB
+    purpose: code_pretraining_candidate
+    status: hold_access_terms_and_source_license_review
+    conditions:
+      - Records expose detected_licenses, license_type, repo_name, path, blob_id, revision_id, and Software Heritage provenance.
+      - Access is gated by agreement; bulk content download requires an agreement with Software Heritage and INRIA.
+      - Training must follow Software Heritage principles and the original license terms, including attribution.
+      - Do not access or download code content until the required agreements and dataset access are accepted.
+      - Once authorized, filter only an explicit allowlist of SPDX licenses and preserve repo, path, revision, SWH identifiers, and hashes.
