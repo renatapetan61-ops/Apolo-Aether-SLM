@@ -28,7 +28,9 @@ sources:
       - Preserve dataset attribution: SemFence PT-BR Sentences by SemFence (Gustavo Toledo).
       - Inspect source_license and source_url for every row.
       - Retain CC0-1.0 and CC-BY-4.0 rows only; preserve row-level provenance.
-      - Importer pins revision 2cd0650752f35687d780ac08b0279a8c364e1a87 and retains only CC0-1.0 or CC-BY-4.0 rows.\n      - Preserve each row's source URL/origin, dataset attribution, and SHA-256 of text.\n      - Keep this small corpus as a seed/auxiliary set, not as the main pretraining corpus.
+      - Importer pins revision 2cd0650752f35687d780ac08b0279a8c364e1a87 and retains only CC0-1.0 or CC-BY-4.0 rows.
+      - Preserve each row's source URL/origin, dataset attribution, and SHA-256 of text.
+      - Keep this small corpus as a seed/auxiliary set, not as the main pretraining corpus.
   - id: HuggingFaceFW/fineweb-edu
     url: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
     modality: [text]
