@@ -11,7 +11,7 @@ requires-python = ">=3.11,<3.13"
 dependencies = [
   "tensorflow>=2.16",
   "numpy>=1.26",
-  "PyYAML>=6.0",
+  "PyYAML>=6.0",\n  "datasets>=3.3,<5",
 ]
 
 [project.optional-dependencies]
