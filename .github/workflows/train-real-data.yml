@@ -38,7 +38,7 @@ jobs:
       - name: Upload provenance, metrics and weights
         uses: actions/upload-artifact@v4
         with:
-          name: apolo-aether-real-data-ptbr-\${{ github.run_id }}
+          name: apolo-aether-real-data-ptbr
           path: |
             data/processed/ptbr_provenance.json
             runs/real-data-ptbr/
